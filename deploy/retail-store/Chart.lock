@@ -1,0 +1,18 @@
+dependencies:
+- name: retail-store-sample-cart-chart
+  repository: oci://public.ecr.aws/aws-containers
+  version: 1.6.2
+- name: retail-store-sample-catalog-chart
+  repository: oci://public.ecr.aws/aws-containers
+  version: 1.6.2
+- name: retail-store-sample-checkout-chart
+  repository: oci://public.ecr.aws/aws-containers
+  version: 1.6.2
+- name: retail-store-sample-orders-chart
+  repository: oci://public.ecr.aws/aws-containers
+  version: 1.6.2
+- name: retail-store-sample-ui-chart
+  repository: oci://public.ecr.aws/aws-containers
+  version: 1.6.2
+digest: sha256:1dc4d0238f5321801e4d4074dd82560d89dfb2d69491cad4243f3369bb04fb43
+generated: "2026-08-14T00:37:40.0254822+01:00"

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="850" viewBox="0 0 1400 850">
+  <defs>
+    <style>
+      .title { font: 700 30px Arial, sans-serif; fill: #172554; }
+      .label { font: 700 17px Arial, sans-serif; fill: #172554; }
+      .body { font: 14px Arial, sans-serif; fill: #334155; }
+      .small { font: 12px Arial, sans-serif; fill: #475569; }
+      .box { fill: #fff; stroke: #2563eb; stroke-width: 2; rx: 12; }
+      .private { fill: #eff6ff; stroke: #60a5fa; stroke-width: 2; rx: 14; }
+      .public { fill: #f0fdf4; stroke: #4ade80; stroke-width: 2; rx: 14; }
+      .external { fill: #fff7ed; stroke: #fb923c; stroke-width: 2; rx: 12; }
+      .flow { stroke: #475569; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="1400" height="850" fill="#f8fafc"/>
+  <text x="60" y="55" class="title">Project Bedrock — InnovateMart on Amazon EKS</text>
+
+  <rect x="45" y="90" width="1000" height="700" fill="#ffffff" stroke="#1d4ed8" stroke-width="3" rx="18"/>
+  <text x="70" y="125" class="label">project-bedrock-vpc · 10.42.0.0/16 · us-east-1</text>
+
+  <rect x="75" y="150" width="940" height="150" class="public"/>
+  <text x="95" y="180" class="label">Public subnets · two Availability Zones</text>
+  <rect x="130" y="205" width="220" height="62" class="box"/>
+  <text x="177" y="232" class="label">Internet ALB</text>
+  <text x="158" y="253" class="small">AWS Load Balancer Controller</text>
+  <rect x="700" y="205" width="220" height="62" class="box"/>
+  <text x="755" y="232" class="label">NAT Gateway</text>
+  <text x="746" y="253" class="small">single gateway cost guardrail</text>
+
+  <rect x="75" y="325" width="940" height="430" class="private"/>
+  <text x="95" y="355" class="label">Private subnets · two Availability Zones</text>
+  <rect x="115" y="385" width="510" height="320" class="box"/>
+  <text x="140" y="418" class="label">EKS · project-bedrock-cluster</text>
+  <text x="140" y="444" class="body">Namespace: retail-app</text>
+  <rect x="150" y="470" width="200" height="75" class="external"/>
+  <text x="230" y="500" text-anchor="middle" class="label">UI</text>
+  <text x="250" y="524" text-anchor="middle" class="small">ALB Ingress target</text>
+  <rect x="380" y="470" width="200" height="75" class="external"/>
+  <text x="480" y="500" text-anchor="middle" class="label">Catalog + Carts</text>
+  <text x="480" y="524" text-anchor="middle" class="small">managed data backends</text>
+  <rect x="150" y="575" width="200" height="75" class="external"/>
+  <text x="250" y="605" text-anchor="middle" class="label">Checkout + Redis</text>
+  <text x="250" y="629" text-anchor="middle" class="small">Redis runs in cluster</text>
+  <rect x="380" y="575" width="200" height="75" class="external"/>
+  <text x="480" y="605" text-anchor="middle" class="label">Orders + RabbitMQ</text>
+  <text x="480" y="629" text-anchor="middle" class="small">RabbitMQ runs in cluster</text>
+
+  <rect x="675" y="385" width="300" height="85" class="box"/>
+  <text x="825" y="417" text-anchor="middle" class="label">Amazon RDS MySQL</text>
+  <text x="825" y="443" text-anchor="middle" class="body">Catalog · private · single-AZ</text>
+  <rect x="675" y="495" width="300" height="85" class="box"/>
+  <text x="825" y="527" text-anchor="middle" class="label">Amazon RDS PostgreSQL</text>
+  <text x="825" y="553" text-anchor="middle" class="body">Orders · private · single-AZ</text>
+  <rect x="675" y="605" width="300" height="70" class="box"/>
+  <text x="825" y="637" text-anchor="middle" class="label">Amazon DynamoDB</text>
+  <text x="825" y="660" text-anchor="middle" class="body">project-bedrock-carts</text>
+
+  <rect x="1090" y="115" width="265" height="100" class="external"/>
+  <text x="1222" y="150" text-anchor="middle" class="label">Marketing upload</text>
+  <text x="1222" y="177" text-anchor="middle" class="body">Private S3 assets bucket</text>
+  <rect x="1090" y="280" width="265" height="100" class="external"/>
+  <text x="1222" y="315" text-anchor="middle" class="label">AWS Lambda</text>
+  <text x="1222" y="342" text-anchor="middle" class="body">bedrock-asset-processor</text>
+  <rect x="1090" y="445" width="265" height="100" class="external"/>
+  <text x="1222" y="480" text-anchor="middle" class="label">Amazon CloudWatch</text>
+  <text x="1222" y="507" text-anchor="middle" class="body">EKS, containers, Lambda logs</text>
+
+  <path d="M 40 235 L 130 235" class="flow"/>
+  <text x="50" y="220" class="small">Internet users</text>
+  <path d="M 240 267 L 240 470" class="flow"/>
+  <path d="M 625 520 L 675 430" class="flow"/>
+  <path d="M 625 560 L 675 535" class="flow"/>
+  <path d="M 625 600 L 675 640" class="flow"/>
+  <path d="M 1222 215 L 1222 280" class="flow"/>
+  <path d="M 1222 380 L 1222 445" class="flow"/>
+  <path d="M 625 680 C 850 760, 1040 650, 1160 545" class="flow"/>
+</svg>
+

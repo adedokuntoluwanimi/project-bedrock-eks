@@ -1,0 +1,31 @@
+cart:
+  fullnameOverride: carts
+  dynamodb:
+    create: false
+
+catalog:
+  fullnameOverride: catalog
+  mysql:
+    create: false
+
+checkout:
+  fullnameOverride: checkout
+  redis:
+    create: true
+
+orders:
+  fullnameOverride: orders
+  postgresql:
+    create: false
+  rabbitmq:
+    create: false
+
+ui:
+  fullnameOverride: ui
+  service:
+    type: ClusterIP
+
+rabbitmq:
+  username: orders
+  password: replace-at-deploy-time
+

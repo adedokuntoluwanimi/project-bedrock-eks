@@ -1,0 +1,5 @@
+aws_region         = "us-east-1"
+student_suffix     = "alts-soe-tin-025-0089"
+budget_alert_email = "REPLACE_WITH_ALERT_EMAIL"
+vpc_cidr           = "10.42.0.0/16"
+eks_version        = "1.31"

@@ -1,0 +1,4 @@
+state_bucket_name = "REPLACE_WITH_GLOBALLY_UNIQUE_STATE_BUCKET"
+github_owner      = "REPLACE_WITH_GITHUB_USERNAME_OR_ORG"
+github_repository = "REPLACE_WITH_REPOSITORY_NAME"
+

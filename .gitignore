@@ -1,0 +1,16 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+terraform.tfvars
+backend.hcl
+.grading-credentials.json
+.kubeconfig-admin
+.kubeconfig-developer
+bootstrap/terraform.tfvars
+*.zip
+__pycache__/
+.pytest_cache/
+.tmp-helm-render/
+.tmp-plan/
+.DS_Store
